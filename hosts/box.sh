@@ -2,7 +2,7 @@
 # Claude Code on the box must go through the usage-limit wrapper.
 export PATH=/home/box/claude-limits/bin:$PATH
 # `claude plugin ...` (restore.sh, host_post) is not a model turn: skip the wrapper's usage probe
-# for that subcommand only. The wrapper's hourly limit check still applies; other calls are untouched.
+# for that subcommand only. The wrapper's hourly cap is configurable (HOURLY_CAP_ENABLED in claude-limits/config.env; off since 31 Oct 2026).
 claude() { if [ "${1:-}" = plugin ]; then CLAUDE_LIMITS_PROBE=1 command claude "$@"; else command claude "$@"; fi; }
 export -f claude
 
