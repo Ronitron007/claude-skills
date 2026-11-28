@@ -115,6 +115,8 @@ Then apply the corrections, and confirm each one against the cited code before i
 4. For each send, follow the voiceover skill: write the script verbatim, run `compose`, apply its approval rule, then `send`. Use the full premise for the first send and `--short` for follow-ups.
 5. After each send, copy the saved `.ogg` file(s) into `~/kyaloon-media/<slug>/takes/`, and add a row to `ledger.tsv` (scene or part, file, time sent).
 6. Convert each take for the edit: `ffmpeg -i take.ogg -ar 48000 -ac 2 take.wav`. Read each length with ffprobe.
+7. **Check each take with Whisper.** Transcribe it with word timings (mlx-whisper in `~/.venvs/whisper-align`, model `mlx-community/whisper-small.en-mlx`, `word_timestamps=True`) and diff the words against the block text. Digits for spelled numbers and misheard Pali names are Whisper noise. A missing or extra phrase is a misread: re-record that run. Two traps: an `initial_prompt` made Whisper skip half a take, so leave it out; and words in the trailing silence ("Thank you.", "anything.") are hallucinations, so check their timings against `silencedetect` before you call them a misread. The same word timings drive the visual beats (see `stage.animate`).
+8. **Plan the length at the voice's real pace.** Instinct read about 160 words a minute with a neutral tone, but about 140 with "calm, unhurried". If the total runs long, `ffmpeg -af atempo=1.1` keeps the pitch and brings it back. Write the tempo-adjusted files to `audio-final/` and scale the word timings by the same factor; never touch the raw takes.
 
 You cannot hear audio. Say so, and send the user one take early to judge the voice.
 
