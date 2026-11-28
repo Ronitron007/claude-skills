@@ -175,6 +175,14 @@ Every agent brief carries:
 
 If an agent dies on a network error, check its files and resume it with `SendMessage` instead of starting over.
 
+## Reference: the TWIM video (2026-11-28)
+
+A topic video, not a code video: Tranquil Wisdom Insight Meditation, 13 scenes, about 1,590 words, about 11 minutes, Remotion with a warm paper look. Folder: `~/Practice/MeditationPractice/explainers/2026-11-28-twim/`.
+
+- Research ran as three agents (origin, method, classification) plus Instinct by email. The classification agent caught a wrong premise in the brief itself (the "yoked" sutta), and the fact-check found 2 wrong and 14 partly wrong claims out of 170 before any recording.
+- Beats came from Whisper word timings: `useBeat(scene, sentence)` and `usePhrase(scene, "relax step")` in `src/timing.ts`. Scenes anchored to phrases followed the real takes with no hand timing.
+- Three scene builders ran in parallel. Each owned only its scene files; shared files (style, timing, components, Root) were frozen during the pass. One shared trap: a `SourceTag` inside a transformed wrapper (`FadeUp`) lands off screen; fade it with opacity only.
+
 ## Reference: the find_products video (2026-10-22)
 
 51 scenes, 6,501 words, about 40 minutes. The fact-check checked 386 claims and ran 116 of the checks as code. Source: `docs/superpowers/explainers/2026-10-22-find-products-video/` in RealDose. Media: `~/kyaloon-media/explainer-find-products-2026-10-22/`. That video used ElevenLabs before the voiceover skill existed.
