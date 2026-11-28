@@ -27,11 +27,15 @@ script ──► independent fact-check ──► corrections ──► re-check
 5. **Patch mistakes; do not re-record whole scenes.** When a fact changes after recording, re-record only the changed sentences and splice them in (`stage.patch`).
 6. **Names, not numbers, in the narration.** Say "get category context", not "step one". The user's naming rule applies to spoken text too, and a recording cannot be edited.
 7. **Re-check live state just before recording the late scenes.** Rulings, switches and open PRs change while the video is in progress. A limits scene written in the morning can be stale by the afternoon.
+8. **Pick the look on purpose, then hold it.** The 3Blue1Brown look (dark ground, Manim) fits maths and code. It is one option, not the default. On 2026-11-28 Rohan asked for a video "not styled as 3b1b". Choose the look in `stage.style`, write it down in `style.md`, and make every scene obey it, so a ten-minute video reads as one piece.
+9. **Pilot before you build the rest.** Build one scene of 20 to 30 seconds end to end (voice, animation, mux) before the other scenes. The pilot finds font, timing and render problems while they are cheap. Viral Claude-made videos on X are many iterations of short scenes, not one long first pass.
 
 ## Where things live
 
 - **Script and Manim code:** `docs/superpowers/explainers/YYYY-MM-DD-<slug>/` in a worktree that the session is isolated in. A hook blocks writes outside it; if needed, move the worktree under `.claude/worktrees/` and enter it. Commit there. A docs-only PR merges straight away with `[skip ci]`.
 - **Media** (recordings, final audio, renders, final MP4, ledgers, notes, reports): `~/kyaloon-media/<slug>/`. The voiceover skill saves raw recordings to `~/Voiceovers/`; copy them into the media folder at once. Media never goes into git.
+- **Topic videos (not about a code repo):** keep script, code and media together in the topic's own home folder, for example `~/Practice/MeditationPractice/explainers/YYYY-MM-DD-<slug>/` with `research/`, `script/`, `video/` and `media/`. If that folder is not a git repo, there is no PR step; the files themselves are the record.
+- **Remotion:** scaffold with `npx --yes create-video@latest --yes --blank --skills <name>`. The `--skills` flag installs Remotion's official agent skills into `.claude/skills/` of the project (create, markup, render, captions, and more). Load `remotion-best-practices` there before you write scene code. Remotion's own Claude plugin is outdated (their post, 2026-11-18); use these skills instead. Remotion is free for individuals and teams of up to three.
 - **Manim:** Manim Community in `~/.venvs/kyaloon-manim` (Python 3.13; 3.14 lacks wheels). If it is missing: `uv venv --python /opt/homebrew/bin/python3.13 ~/.venvs/kyaloon-manim && uv pip install --python ~/.venvs/kyaloon-manim/bin/python manim`. Cairo and Pango come from Homebrew. No LaTeX: use `Text`, `MarkupText` and `Code`, never `MathTex`.
 
 ## `stage.viewer` (before the script)
@@ -44,9 +48,28 @@ The viewer model is `~/kyaloon-media/viewer/viewer-rohan.md`. It lists what Roha
 4. Show Rohan one screen, "terms I will teach" and "terms I will assume", and get his yes. Then write the script.
 5. After the video, and after each Q&A chat, move what he learned to `known` in the viewer model.
 
+For a topic outside code, the topic's own notes are the viewer model too: for meditation, `~/Practice/MeditationPractice/rohan/practice-profile.md` and the Notion journal. If Rohan said "do not wait for me", skip the questions, choose `teach` whenever in doubt, and record the term list in `terms.md` for him to skim later.
+
+## `stage.style` (before the animation code; the pilot runs here)
+
+1. **Pick the look from the subject, not from habit.** Write two or three adjectives that the subject should feel like (for example "calm, warm, handmade" for a meditation method; "precise, dark, mathematical" for an algorithm).
+2. **Pick the engine from the look.** Claude writes all of these well; the renderer turns the code into frames and FFmpeg makes the MP4. No video model is involved.
+
+   | Engine | Best for | Notes |
+   |---|---|---|
+   | Remotion (React + TypeScript) | editorial and kinetic type, diagrams, cards, timelines, captions, maps | Default for a look that is not 3b1b. Official agent skills. Scene = React component; timing is frame-driven. Free for individuals. |
+   | Manim Community (Python) | maths, algorithms, code walkthroughs, the 3b1b look | Already set up. Narrow look. |
+   | HyperFrames (HTML/CSS/GSAP, HeyGen, Apache-2.0) | quick promos, UI videos | Second option. Local CLI only; Pro, cloud render and the HeyGen connector cost money. Skills send a usage note unless you opt out. |
+   | Motion Canvas (TypeScript) | clean 2D vector diagrams | Renders PNG frames; you join them with FFmpeg. Slower upkeep. |
+   | Three.js, p5.js, GLSL in Remotion | 3D scenes, generative backgrounds | Use inside Remotion (`@remotion/three`) so timing stays in one place. |
+
+3. **Write `style.md`** next to the scene code, and reuse it across the video: palette (one colour per concept, as before), two fonts at most (free Google Fonts; record their licence), the motion rules (easing, how text enters and leaves, maximum items on screen), the recurring motif that ties scenes together, and the text sizes (at least about 20 px at 720p, about 30 px at 1080p).
+4. **Plan the scene list and its timing before code**, then build one scene per file so that a change touches one scene only.
+5. **Pilot.** Build the first scene end to end with its real take (or a scratch take from macOS `say` if the real take is not back yet), render it at 720p, look at frames, and fix the style before the other scenes start.
+
 ## `stage.script`
 
-Read the code at the commit that actually runs, for example the deployed staging SHA, not a branch in progress.
+Read the code at the commit that actually runs, for example the deployed staging SHA, not a branch in progress. For a topic outside code, the sources are books, primary websites, suttas, papers and talks. Each claim in `sources.md` carries a URL (or book + page), a short quote, `primary` or `secondary`, and `verified`, `inferred` or `unverified`. Nothing `unverified` goes into the voice. Fan out one research agent per slice (for example origin, method, classification), and, when the user asks, also send the question to the user's outside research agents (for Rohan: Grok Bot and Instinct by email) and fold their sourced answers in.
 
 **Creation rules.** The script passes only when each of these holds:
 
@@ -109,18 +132,31 @@ You cannot hear audio. Say so, and send the user one take early to judge the voi
 
 ## `stage.animate`
 
-Brief an Opus agent with `script.md`, the final audio folder, and these parts:
+Brief an Opus agent with `script.md`, `style.md`, the final audio folder, and these parts.
+
+**Manim** (the 3b1b look):
 
 - `style.py`: a dark background, one fixed color per concept, and an `OutlineDiagram` anchor that can highlight a box and zoom into it.
 - `timing.py`: reads `durations.json`. Each scene scales its beats so that its length matches its audio within 0.1 s.
 - One module per part, with one `Scene` per script scene.
 - `render_all.py` and `mux_all.py`.
 
-Render at `-qm` (720p, 30 fps) into `~/kyaloon-media/<slug>/render/`. Take `durations.json` from ffprobe of the final takes. Keep text at least about 20 px tall at 720p, and reveal long tables and JSON row by row. The agent extracts mid-scene frames and looks at them (overlaps, text off screen) for a good share of the scenes. Then it muxes each scene with its take and joins the scenes in order.
+Render at `-qm` (720p, 30 fps).
+
+**Remotion** (any other look):
+
+- `src/style.ts` from `style.md`: palette, fonts (`@remotion/google-fonts`), easing, and the shared motif and outline components.
+- `src/durations.json` from ffprobe of the final takes. A `Series` (or one `Composition` per scene) sets each scene's length in frames from it, so that each scene matches its audio within one frame.
+- One file per scene in `src/scenes/`. Animate only from `useCurrentFrame()` with `interpolate()` and `spring()`. No CSS transitions, timers or real-time animation: rendering is per frame, and anything else drifts or flickers.
+- Put the takes in `public/audio/` and play each with `<Audio>` inside its scene, or mux afterwards with FFmpeg. Pick one, and say which.
+- Draft renders at 1280x720; the final render at 1920x1080. Render scenes separately (`npx remotion render <id>`) so a fix re-renders one scene only.
+- Optional captions: transcribe the final takes with local Whisper for word timings and use the `remotion-captions` skill. Offer them; do not add them unasked.
+
+For both: render into the media folder's `render/`. Keep text readable, and reveal long tables and lists row by row. The agent extracts mid-scene frames and looks at them (overlaps, text off screen, contrast) for a good share of the scenes. Then it muxes each scene with its take and joins the scenes in order.
 
 ## `stage.deliver`
 
-- Write the final file to `~/kyaloon-media/<slug>/<slug>-v1.mp4`. Never overwrite; add a suffix. Check it with ffprobe: its duration matches the audio, and it has one video stream and one audio stream.
+- Write the final file to the media folder as `<slug>-v1.mp4` (`~/kyaloon-media/<slug>/` for code videos, `<topic folder>/media/` for topic videos). Never overwrite; add a suffix. Check it with ffprobe: its duration matches the audio, and it has one video stream and one audio stream.
 - `SendUserFile` reaches the phone only under 30 MiB. Also make a phone copy with `scripts/phone_copy.sh <input> <output>` (480p, 15 fps, two-pass, about 62 kbps video and 32 kbps mono audio). Look at one frame to confirm the text is still readable. Send the phone copy, and say where the full file is.
 - Commit the script files and the Manim code. Open the docs PR and merge it.
 
