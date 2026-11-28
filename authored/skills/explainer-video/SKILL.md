@@ -35,7 +35,7 @@ script ──► independent fact-check ──► corrections ──► re-check
 - **Script and Manim code:** `docs/superpowers/explainers/YYYY-MM-DD-<slug>/` in a worktree that the session is isolated in. A hook blocks writes outside it; if needed, move the worktree under `.claude/worktrees/` and enter it. Commit there. A docs-only PR merges straight away with `[skip ci]`.
 - **Media** (recordings, final audio, renders, final MP4, ledgers, notes, reports): `~/kyaloon-media/<slug>/`. The voiceover skill saves raw recordings to `~/Voiceovers/`; copy them into the media folder at once. Media never goes into git.
 - **Topic videos (not about a code repo):** keep script, code and media together in the topic's own home folder, for example `~/Practice/MeditationPractice/explainers/YYYY-MM-DD-<slug>/` with `research/`, `script/`, `video/` and `media/`. If that folder is not a git repo, there is no PR step; the files themselves are the record.
-- **Remotion:** scaffold with `npx --yes create-video@latest --yes --blank --skills <name>`. The `--skills` flag installs Remotion's official agent skills into `.claude/skills/` of the project (create, markup, render, captions, and more). Load `remotion-best-practices` there before you write scene code. Remotion's own Claude plugin is outdated (their post, 2026-11-18); use these skills instead. Remotion is free for individuals and teams of up to three.
+- **Remotion:** the canonical agent setup recipe is https://www.remotion.dev/get-started.md (fetch it and follow it; Rohan's starter prompt). It comes down to: scaffold with `npx --yes create-video@latest --yes --blank --skills <name>`, and if `remotion-create`, `remotion-studio` or `remotion-render` is missing, run `npx remotion skills add` in the project root. The `--skills` flag installs Remotion's official agent skills into `.claude/skills/` of the project (create, markup, render, captions, and more). Load `remotion-best-practices` there before you write scene code. Remotion's own Claude plugin is outdated (their post, 2026-11-18); use these skills instead. Remotion is free for individuals and teams of up to three.
 - **Manim:** Manim Community in `~/.venvs/kyaloon-manim` (Python 3.13; 3.14 lacks wheels). If it is missing: `uv venv --python /opt/homebrew/bin/python3.13 ~/.venvs/kyaloon-manim && uv pip install --python ~/.venvs/kyaloon-manim/bin/python manim`. Cairo and Pango come from Homebrew. No LaTeX: use `Text`, `MarkupText` and `Code`, never `MathTex`.
 
 ## `stage.viewer` (before the script)
@@ -158,7 +158,7 @@ For both: render into the media folder's `render/`. Keep text readable, and reve
 
 - Write the final file to the media folder as `<slug>-v1.mp4` (`~/kyaloon-media/<slug>/` for code videos, `<topic folder>/media/` for topic videos). Never overwrite; add a suffix. Check it with ffprobe: its duration matches the audio, and it has one video stream and one audio stream.
 - `SendUserFile` reaches the phone only under 30 MiB. Also make a phone copy with `scripts/phone_copy.sh <input> <output>` (480p, 15 fps, two-pass, about 62 kbps video and 32 kbps mono audio). Look at one frame to confirm the text is still readable. Send the phone copy, and say where the full file is.
-- Commit the script files and the Manim code. Open the docs PR and merge it.
+- Commit the script files and the scene code. Open the docs PR and merge it. A topic folder that is not a git repo has no PR step.
 
 ## Briefing agents
 
