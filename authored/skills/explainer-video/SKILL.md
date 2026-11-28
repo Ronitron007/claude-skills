@@ -1,6 +1,6 @@
 ---
 name: explainer-video
-description: Make a narrated, 3Blue1Brown-style explainer video of a code system, design or spec — Manim animation, narration in Simplified Technical English, an independent fact-check before any recording, and the voice recorded through the voiceover skill. Use this whenever the user asks for an explainer video, a walkthrough video, a "3b1b style" video, a narrated animation of how something works, or a video version of a doc, even if they only say "make a video about X" or "explain X in a video".
+description: Make a narrated explainer video of a code system, design, spec or any researched topic (a practice, a history, a method) — the look is picked on purpose (3Blue1Brown-style Manim, or an editorial / kinetic-type look in Remotion), narration in Simplified Technical English, an independent fact-check before any recording, and the voice recorded through the voiceover skill. Use this whenever the user asks for an explainer video, a walkthrough video, a "3b1b style" or "not 3b1b" video, a narrated animation of how something works, or a video version of a doc, even if they only say "make a video about X" or "explain X in a video".
 ---
 
 # Explainer video
@@ -9,13 +9,13 @@ An explainer video costs effort twice. A recording goes out to an outside voice 
 
 ```
 viewer model + term questions + prior-art fan-out ──► "teach / assume" yes
-   │
-   ▼
+   │                                    style.md + engine + pilot scene (stage.style)
+   ▼                                                    │
 script ──► independent fact-check ──► corrections ──► re-check ──► voiceover skill ──► takes
- (deep, STE, lint 0.00)  (fresh agent, runs code)          (fresh agent)   (its approval rule)
-                                                                                     │
+ (deep, STE, lint 0.00)  (fresh agent, runs code       (fresh agent)   (its approval rule)
+                          or reads the sources)                                      │
                      deliver ◄── mux + concat ◄── animate to real audio lengths ◄────┘
-           (full file + phone copy)                (Manim, durations.json)
+           (full file + phone copy)          (one file per scene, durations.json)
 ```
 
 ## Rules that hold for every video, and why
