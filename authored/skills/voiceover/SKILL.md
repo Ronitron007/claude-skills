@@ -62,9 +62,14 @@ Instinct gave this list on 2026-12-01. The tags are Instinct's, from its memory 
 1. Run `check`. If a service is down, run `up`.
    - WhatsApp NOT LOGGED IN: Rohan must relink. Send `login qr` in the `@whatsappbot:cadbury.local` DM. Rohan scans with WhatsApp > Settings > Linked Devices > Link a device (in-app scanner, not the camera app; the camera path fails with "check your connection").
 2. Write the script verbatim to `~/Voiceovers/scripts/<name>.txt`. Do not edit Rohan's words.
-3. Run `compose`. For the first send of a job, show Rohan the full message and wait for his explicit yes: it goes out as Rohan, to a third party. After that first yes, send the job's later messages without asking again (Rohan, 2026-11-02).
-4. Run `send` with the same file, `--tone` and `--name`. Long scripts may come back as several parts.
-5. Report the saved path(s) and send the file(s) with SendUserFile. You cannot hear audio: say so, and do not claim the reading is correct.
+3. Choose the voice. At the start of each new job (the first, full-premise send), if Rohan has not named a voice, ask him with AskUserQuestion before `compose`:
+   - Question: "Which Instinct voice for <name>?" Name the script and its tone in the question.
+   - Options: three voices from the voices table that fit the script's tone, plus Achird (the old default). Put each voice's gender and tag in its description.
+   - Rohan can type any other name from the table in "Other". If the name is not in the table, show him the table and ask again.
+   - Keep that voice for the rest of the job. Pass the same `--voice` on every `--short` follow-up.
+4. Run `compose` with `--voice`. For the first send of a job, show Rohan the full message and wait for his explicit yes: it goes out as Rohan, to a third party. After that first yes, send the job's later messages without asking again (Rohan, 2026-11-02).
+5. Run `send` with the same file, `--voice`, `--tone` and `--name`. Long scripts may come back as several parts.
+6. Report the saved path(s) and the voice used, and send the file(s) with SendUserFile. You cannot hear audio: say so, and do not claim the reading is correct.
 
 ## Rules
 
