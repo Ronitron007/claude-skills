@@ -24,11 +24,11 @@ WA_DB = REPO / "bridges/whatsapp/bridge.db"
 PREMISE = (
     "Voiceover request. I need voiceover work for a project. "
     "Please read the script below aloud and send it back as a voice note. "
-    "Read it exactly as written: no intro, no outro, no commentary, no changes to the words.{tone}\n\n"
+    "Read it exactly as written: no intro, no outro, no commentary, no changes to the words.{voice}{tone}\n\n"
     "Script:\n{script}"
 )
 # follow-up requests in the same conversation: Instinct already has the premise
-SHORT = 'Next voiceover, read exactly as written.{tone}\n\n"{script}"'
+SHORT = 'Next voiceover, read exactly as written.{voice}{tone}\n\n"{script}"'
 
 
 def token() -> str:
@@ -110,15 +110,19 @@ def cmd_up(_: argparse.Namespace) -> int:
     return cmd_check(_)
 
 
-def compose(script_file: str, tone: str | None, short: bool = False) -> str:
+def compose(script_file: str, tone: str | None, short: bool = False, voice: str | None = None) -> str:
     script = Path(script_file).read_text().strip()
     if not script:
         sys.exit("Script file is empty.")
-    return (SHORT if short else PREMISE).format(script=script, tone=f" Tone and pace: {tone}." if tone else "")
+    return (SHORT if short else PREMISE).format(
+        script=script,
+        voice=f" Use the voice {voice}." if voice else "",
+        tone=f" Tone and pace: {tone}." if tone else "",
+    )
 
 
 def cmd_compose(a: argparse.Namespace) -> int:
-    print(compose(a.file, a.tone, a.short))
+    print(compose(a.file, a.tone, a.short, a.voice))
     return 0
 
 
