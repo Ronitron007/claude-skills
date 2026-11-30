@@ -13,10 +13,49 @@ Helper: `python3 ~/.claude/skills/voiceover/vo.py <command>`
 |---|---|
 | `check` | 4 launchd services, Synapse, WhatsApp login, Instinct room |
 | `up` | starts any Cadbury service that is down, then runs `check` |
-| `compose FILE [--tone T] [--short]` | prints the exact WhatsApp message, sends nothing |
-| `send FILE [--tone T] [--short] [--name N] [--timeout S]` | sends, waits for Instinct's voice note(s), saves `~/Voiceovers/<stamp>-<name>[-partN].ogg` |
+| `compose FILE [--voice V] [--tone T] [--short]` | prints the exact WhatsApp message, sends nothing |
+| `send FILE [--voice V] [--tone T] [--short] [--name N] [--timeout S]` | sends, waits for Instinct's voice note(s), saves `~/Voiceovers/<stamp>-<name>[-partN].ogg` |
 
-`--short` is for follow-up requests, when the premise is already in the recent chat. It drops the premise and sends `Next voiceover, read exactly as written.` (plus the tone, if given), then the script in double quotes.
+`--voice` adds `Use the voice <V>.` to the message. Take V from the voices table below.
+
+`--short` is for follow-up requests, when the premise is already in the recent chat. It drops the premise and sends `Next voiceover, read exactly as written.` (plus the voice and tone, if given), then the script in double quotes.
+
+## Voices
+
+Instinct gave this list on 2026-12-01. The tags are Instinct's, from its memory and not re-checked: Rohan's ears decide. Achird is Instinct's old default, so voiceovers without `--voice` used Achird. The 30 names match Google's Gemini TTS voices (inferred, not checked).
+
+| Voice | Gender | Instinct's tag |
+|---|---|---|
+| Zephyr | female | bright, clean, cheerful |
+| Leda | female | youthful, light (Rohan heard a sample, 2026-12-01) |
+| Autonoe | female | bright, crisp |
+| Laomedeia | female | upbeat, lively |
+| Aoede | female | breezy, relaxed |
+| Callirrhoe | female | easy-going, casual |
+| Sulafat | female | warm, friendly |
+| Achernar | female | soft, gentle |
+| Vindemiatrix | female | gentle, calm |
+| Kore | female | firm, confident |
+| Erinome | female | clear, precise |
+| Despina | female | smooth, polished |
+| Pulcherrima | female | forward, direct |
+| Gacrux | female | mature, steady |
+| Puck | male | upbeat, playful |
+| Fenrir | male | excitable, high energy |
+| Charon | male | informative, steady |
+| Orus | male | firm, confident |
+| Achird | male | friendly (Instinct's old default) |
+| Algieba | male | smooth, easy |
+| Alnilam | male | firm, clear |
+| Algenib | male | gravelly, textured |
+| Enceladus | male | breathy, soft |
+| Iapetus | male | clear, neutral |
+| Umbriel | male | easy-going, relaxed |
+| Rasalgethi | male | informative, explainer |
+| Sadachbia | male | lively |
+| Sadaltager | male | knowledgeable, calm authority |
+| Schedar | male | even, level |
+| Zubenelgenubi | male | casual, conversational |
 
 ## Steps
 
