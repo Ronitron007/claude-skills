@@ -131,7 +131,7 @@ def slug(s: str) -> str:
 
 
 def cmd_send(a: argparse.Namespace) -> int:
-    body = compose(a.file, a.tone, a.short)
+    body = compose(a.file, a.tone, a.short, a.voice)
     room, ghost = instinct_ids()
     since = int(time.time() * 1000)
     api("PUT", f"/_matrix/client/v3/rooms/{q(room)}/send/m.room.message/vo{since}", {"msgtype": "m.text", "body": body})
@@ -183,6 +183,7 @@ def main() -> int:
         sp = sub.add_parser(name)
         sp.add_argument("file")
         sp.add_argument("--tone")
+        sp.add_argument("--voice", help="Instinct voice name from the SKILL.md voices table, e.g. Leda")
         sp.add_argument("--short", action="store_true", help="follow-up request: skip the premise, send a short line + the quoted script")
         if name == "send":
             sp.add_argument("--name")
