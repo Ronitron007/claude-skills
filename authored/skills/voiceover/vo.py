@@ -4,8 +4,8 @@
 Commands:
   check                      services, Synapse, WhatsApp login, Instinct room
   up                         start any Cadbury launchd service that is not running
-  compose FILE [--tone T] [--short]   print the exact WhatsApp message (no send)
-  send FILE [--tone T] [--short] [--name N] [--timeout S]
+  compose FILE [--voice V] [--tone T] [--short]   print the exact WhatsApp message (no send)
+  send FILE [--voice V] [--tone T] [--short] [--name N] [--timeout S]
                              send the message, wait for Instinct's voice note(s),
                              download them into ~/Voiceovers/
 """
