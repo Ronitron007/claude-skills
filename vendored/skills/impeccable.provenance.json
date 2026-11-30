@@ -1,0 +1,5 @@
+{
+  "name": "impeccable",
+  "path": "~/.claude/skills/impeccable",
+  "evidence": "manually vendored 2026-11-30 from official source https://github.com/pbakaus/impeccable (homepage https://impeccable.style) commit 89dd7ea1627fa5a68fc528212293fa9e46ee8972, skill version 4.12.0, engine 0.1.32, upstream path .claude/skills/impeccable, license Apache-2.0"
+}
