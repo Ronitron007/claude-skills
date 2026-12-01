@@ -10,6 +10,15 @@
       "evidence": "claude.ai synced (anthropic-example)"
     },
     {
+      "name": "case-formulation",
+      "kind": "skill",
+      "path": "claude.ai",
+      "description": "Fits Rohan's health observations onto Ayurveda, Yoga, Buddhist, Tibetan and psychosomatic theory as a falsifiable case formulation, not a retrofit. Use whenever he shares a new body, breath, gut, meditation or emotion data point, or asks where it fits.",
+      "source": "plugin",
+      "class": "account",
+      "evidence": "claude.ai synced (plugin)"
+    },
+    {
       "name": "chrome-browser",
       "kind": "skill",
       "path": "claude.ai",
@@ -37,6 +46,15 @@
       "evidence": "claude.ai synced (anthropic-example)"
     },
     {
+      "name": "deep-research-handoff",
+      "kind": "skill",
+      "path": "claude.ai",
+      "description": "Hands off deep, ongoing research to Rohan's research bot by email (rohanmalik@mail.instinct.com). Use when work needs continual deep research, evidence backing, or gap-finding that can run asynchronously.",
+      "source": "plugin",
+      "class": "account",
+      "evidence": "claude.ai synced (plugin)"
+    },
+    {
       "name": "docs",
       "kind": "skill",
       "path": "claude.ai",
@@ -59,7 +77,7 @@
       "name": "google-workspace",
       "kind": "skill",
       "path": "claude.ai",
-      "description": "Read this before the first Google Drive, Docs, Sheets or Slides connector call whenever the task creates or changes a Google file. Use this skill whenever the user wants to create or change a Google Doc, Sheet or Slides file in their Google Drive. Triggers include: a request that names Google Docs, Sheets, Slides or Drive and asks to make, edit, format, copy or rename a file; a docs.google.com link with a request to change that file, even a one-line fix or suggested edits; and any follow-up change to a Google file from earlier in the chat, even \"change it\" or \"add a tab\". Includes helper scripts for document positions, cell ranges and slide layout. However, if the user asks for a doc, deck or spreadsheet without naming Google, or gives a Google file only as source material for something new, use Claude's own output type instead. Do NOT use for read-only questions about a Google file, or for Word, Excel, PowerPoint or PDF files.",
+      "description": "Read this before the first Google Drive, Docs, Sheets or Slides connector call whenever the task creates or changes a Google file. Use this skill whenever the user wants to create or change a Google Doc, Sheet or Slides file in their Google Drive. Triggers include: a request that names Google Docs, Sheets, Slides or Drive and asks to make, edit, format, copy, rename, move or trash a file; a docs.google.com link with a request to change that file, even a one-line fix or suggested edits; and any follow-up change to a Google file from earlier in the chat, even \"change it\" or \"add a tab\". Includes helper scripts for document positions, cell ranges and slide layout. However, if the user asks for a doc, deck or spreadsheet without naming Google, or gives a Google file only as source material for something new, use Claude's own output type instead. Do NOT use for read-only questions about a Google file, or for Word, Excel, PowerPoint or PDF files.",
       "source": "anthropic-example",
       "class": "account",
       "evidence": "claude.ai synced (anthropic-example)"
