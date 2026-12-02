@@ -62,6 +62,7 @@ For a topic outside code, the topic's own notes are the viewer model too: for me
    | HyperFrames (HTML/CSS/GSAP, HeyGen, Apache-2.0) | quick promos, UI videos | Second option. Local CLI only; Pro, cloud render and the HeyGen connector cost money. Skills send a usage note unless you opt out. |
    | Motion Canvas (TypeScript) | clean 2D vector diagrams | Renders PNG frames; you join them with FFmpeg. Slower upkeep. |
    | Three.js, p5.js, GLSL in Remotion | 3D scenes, generative backgrounds | Use inside Remotion (`@remotion/three`) so timing stays in one place. |
+   | Gemini Notebook (NotebookLM) Video Overview | a quick skim of a document, nothing more | Not an engine for this skill. It writes its own script and its own visuals from the source, and it does not follow a given script. On 2026-12-02 its video of a fact-checked script had weak visuals and a depth of 2 out of 10 (Rohan). Do not use it as the explainer. |
 
 3. **Write `style.md`** next to the scene code, and reuse it across the video: palette (one colour per concept, as before), two fonts at most (free Google Fonts; record their licence), the motion rules (easing, how text enters and leaves, maximum items on screen), the recurring motif that ties scenes together, and the text sizes (at least about 20 px at 720p, about 30 px at 1080p).
 4. **Plan the scene list and its timing before code**, then build one scene per file so that a change touches one scene only.
@@ -79,6 +80,7 @@ Read the code at the commit that actually runs, for example the deployed staging
 - `rules.general_then_ours`: explain a concept in general first, then "in this codebase".
 - `rules.keep_test`: a fact goes into the voice only if the next idea needs it, it answers a question the viewer asked, it changes a decision the viewer must make, or it fixes a likely wrong belief. Implementation detail (file:line, file descriptor numbers, build variants), edge cases that do not change the mental model, exact numbers that are not the point, and second examples go to `cuts.md`, grouped by scene. Rohan skims `cuts.md` before any recording.
 - `rules.scene_shape`: one question, one answer, one example, one takeaway.
+- `rules.show_the_data`: when the voice refers to an object, a variable, a JSON message, a record, or any data value, the screen shows that value itself. Show the real JSON, the fields of the record, or the state before and after. A box with a label is not enough. The voice gives the meaning, and the screen carries the data, so the viewer does not hold it in their head. In `script.md`, each scene lists each data value that is on screen, with its real fields and values. Why: on 2026-12-02 Rohan rated a video 2 out of 10 for depth, because its data was only spoken and its visuals were weak.
 
 **The depth bar.** The script passes only when each of these holds:
 
