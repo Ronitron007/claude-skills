@@ -53,7 +53,7 @@ if have npx 'skills CLI skills'; then
   [ -d ~/.claude/skills/synced ] || try npx -y skills add 'anthropics/skills' -g -a claude-code -y -s 'docx' 'pdf' 'pptx' 'skill-creator' 'xlsx'
 fi
 
-# claude.ai account skills, not restorable from here: built-in-browser, case-formulation, chrome-browser, computer-use, deep-research, deep-research-handoff, docs, google-workspace, import-memory, morning, x-research
+# claude.ai account skills, not restorable from here: artifact-emulator, built-in-browser, case-formulation, chrome-browser, computer-use, deep-research, deep-research-handoff, docs, google-workspace, import-memory, morning, x-research
 
 echo "restore done, $FAILED failed step(s)"
 [ "$FAILED" -eq 0 ]
