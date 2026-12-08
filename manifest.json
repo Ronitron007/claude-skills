@@ -1,6 +1,15 @@
 {
   "skills": [
     {
+      "name": "artifact-emulator",
+      "kind": "skill",
+      "path": "claude.ai",
+      "description": "See a page, slide deck or design canvas artifact you made, close to how a person will see it: open its files in the real artifact viewer inside this session, then screenshot it and read its console errors with a short Playwright script. Use it when the person asks to see or check how it looks, or when the artifact type's own instructions tell you to check. Where a type's instructions say not to check unless asked, they win. Never a step before saving or publishing, nor a routine after every save. Not for web apps or pages that are not artifacts. Only where your shell runs in Anthropic's cloud (a cloud session, or a chat that has a shell): where it cannot run, its script stops with a one-line reason. Only you see the result.",
+      "source": "anthropic-example",
+      "class": "account",
+      "evidence": "claude.ai synced (anthropic-example)"
+    },
+    {
       "name": "built-in-browser",
       "kind": "skill",
       "path": "claude.ai",
@@ -8,15 +17,6 @@
       "source": "anthropic-example",
       "class": "account",
       "evidence": "claude.ai synced (anthropic-example)"
-    },
-    {
-      "name": "case-formulation",
-      "kind": "skill",
-      "path": "claude.ai",
-      "description": "Fits Rohan's health observations onto Ayurveda, Yoga, Buddhist, Tibetan and psychosomatic theory as a falsifiable case formulation, not a retrofit. Use whenever he shares a new body, breath, gut, meditation or emotion data point, or asks where it fits.",
-      "source": "plugin",
-      "class": "account",
-      "evidence": "claude.ai synced (plugin)"
     },
     {
       "name": "chrome-browser",
@@ -44,15 +44,6 @@
       "source": "anthropic-example",
       "class": "account",
       "evidence": "claude.ai synced (anthropic-example)"
-    },
-    {
-      "name": "deep-research-handoff",
-      "kind": "skill",
-      "path": "claude.ai",
-      "description": "Hands off deep, ongoing research to Rohan's research bot by email (rohanmalik@mail.instinct.com). Use when work needs continual deep research, evidence backing, or gap-finding that can run asynchronously.",
-      "source": "plugin",
-      "class": "account",
-      "evidence": "claude.ai synced (plugin)"
     },
     {
       "name": "docs",
@@ -129,15 +120,6 @@
       "class": "account",
       "evidence": "claude.ai synced (anthropic-example); public in anthropics/skills",
       "public_in": "anthropics/skills"
-    },
-    {
-      "name": "x-research",
-      "kind": "skill",
-      "path": "claude.ai",
-      "description": "Research X (Twitter) for trends, news, public sentiment, and source credibility \u2014 using read-only X API tools. Use this skill whenever the user wants to know what's trending on X, search recent X/Twitter posts, look up an X user's profile or recent posts, fetch a specific tweet, judge what people are saying about a topic, gauge public sentiment on a news event, find viral posts, identify influential voices in a domain, or pull current X data into a broader research task. Trigger even when the user says \"Twitter\" instead of \"X\", or asks vague questions like \"what's the chatter about Y\" / \"is anyone talking about Z\" / \"find me hot takes on W\". This is a read-only research workflow \u2014 never use it to post, reply, like, follow, DM, or take any action that modifies X state.",
-      "source": "plugin",
-      "class": "account",
-      "evidence": "claude.ai synced (plugin)"
     },
     {
       "name": "xlsx",
