@@ -1,15 +1,6 @@
 {
   "skills": [
     {
-      "name": "artifact-emulator",
-      "kind": "skill",
-      "path": "claude.ai",
-      "description": "See a page, slide deck or design canvas artifact you made, close to how a person will see it: open its files in the real artifact viewer inside this session, then screenshot it and read its console errors with a short Playwright script. Use it when the person asks to see or check how it looks, or when the artifact type's own instructions tell you to check. Where a type's instructions say not to check unless asked, they win. Never a step before saving or publishing, nor a routine after every save. Not for web apps or pages that are not artifacts. Only where your shell runs in Anthropic's cloud (a cloud session, or a chat that has a shell): where it cannot run, its script stops with a one-line reason. Only you see the result.",
-      "source": "anthropic-example",
-      "class": "account",
-      "evidence": "claude.ai synced (anthropic-example)"
-    },
-    {
       "name": "built-in-browser",
       "kind": "skill",
       "path": "claude.ai",
