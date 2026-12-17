@@ -172,7 +172,7 @@
       "kind": "skill",
       "path": "~/.claude/skills/berberine-widget-ui",
       "linked_to_claude": true,
-      "description": "Design, simplify, and review desktop widget UIs with clear visual hierarchy, progressive disclosure, plain language, and mandatory cross-model 15-point screenshot hill-climbing before operator handoff. Use whenever designing, building, or fixing any widget or desktop panel UI.",
+      "description": "Design, simplify, and review Berberine widget pages and desktop widget UIs with clear visual hierarchy, progressive disclosure, plain language, and mandatory cross-model screenshot score hill-climbing before operator handoff. Use whenever designing, building, or fixing any widget page, spec-board view, or desktop panel layout.",
       "class": "authored",
       "evidence": "no lock, plugin, or vendor metadata",
       "exported_to": "authored/skills/berberine-widget-ui"
