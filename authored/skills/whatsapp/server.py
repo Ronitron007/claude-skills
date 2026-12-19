@@ -425,10 +425,25 @@ def wait_for_reply(contact: str, timeout_s: int = 55, after_ts: int = 0) -> dict
         time.sleep(3)
 
 
+def _write_new(path: Path, data: bytes) -> Path:
+    """Write data to a new file at path, or at path with -2, -3, ... before the suffix if that name is taken.
+    Exclusive create, so an existing file is never replaced, also by a second server process."""
+    candidate, n = path, 1
+    while True:
+        try:
+            with candidate.open("xb") as f:
+                f.write(data)
+            return candidate
+        except FileExistsError:
+            n += 1
+            candidate = path.with_name(f"{path.stem}-{n}{path.suffix}")
+
+
 @app.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
 def download_media(contact: str, event_id: str) -> dict:
     """Save an image, voice note, video or file from an authorized contact's chat to ~/Downloads/WhatsApp/.
-    event_id comes from read_messages. Never overwrites: the file name has a timestamp."""
+    event_id comes from read_messages. Never overwrites: the name is a timestamp plus the caption,
+    with -2, -3 added if that name is taken. Use the returned path."""
     c = _authorized(contact)
     chat = _chat(c["phone"])
     e = _api("GET", f"/_matrix/client/v3/rooms/{_q(chat['room'])}/event/{_q(event_id)}")
@@ -445,8 +460,7 @@ def download_media(contact: str, event_id: str) -> dict:
     if "." not in base:
         ext = {"m.audio": ".ogg", "m.image": ".jpg", "m.video": ".mp4"}.get(content.get("msgtype", ""), "")
         base += ext
-    out = MEDIA_DIR / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-{base}"
-    out.write_bytes(data)
+    out = _write_new(MEDIA_DIR / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-{base}", data)
     return {"ok": True, "path": str(out), "bytes": len(data), "type": content.get("msgtype", "").removeprefix("m.")}
 
 
