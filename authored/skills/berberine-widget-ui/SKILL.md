@@ -49,7 +49,7 @@ Use this skill before writing or modifying any widget page UI. Great widget UI a
 
 A `<Slot>` is one region of a widget page where an agent draws and swaps OpenUI controls while the widget runs, with no rebuild. **The engine stays. The controls change.**
 
-**Availability:** The official `<Slot>` is specced (`composable_slot`, Spec Board #35) but not shipped. Use it only when the guide of the running app (`widget_guide`) names it, and take the import and setup from there. Until then, do not copy a `slot/` folder into a new widget.
+**Availability:** Not shipped yet (`composable_slot`, Spec Board #35). Use it only when the guide of the running app (`widget_guide`) names it. Until then, do not copy a `slot/` folder into a new widget.
 
 ### Use one only when at least 3 of these 4 hold
 
@@ -66,14 +66,19 @@ Good fits: a music studio, a photo grader, a physics or finance simulator. Bad f
 - **One slot per widget:** Put it directly below or beside the engine, so the user sees the control and its effect together. Never add a second slot; use `Compare`, or draw both options in the one slot.
 - **Declare ports first:** A port is a named value the engine reads (`bassDrive`), with a plain label, a range, a unit, a start value, and a hint. Expose every parameter worth changing, because an agent can only draw controls for ports that exist.
 - **Design the empty slot:** Show one line with an example request, such as `"Ask for a dirtier bass"`. Never leave a blank box.
-- **The engine must work with an empty or broken slot.**
+- **The engine must work with an empty or broken slot.** Create the engine once. Never recreate it when `data` changes.
+
+**Setup** (names from the draft plan, not final until Rohan approves it):
+
+- Host, `src/index.ts`: `actions: ctx.slot.actions(PORTS, ABOUT)`. The runtime provides it, so import nothing.
+- Page: `import { SlotFrame, PortsContext, useSlotPorts } from '@berberine/shell/slot'`. Wrap the page in `PortsContext`, then add `<SlotFrame data={data} id="main" hint="Ask for a dirtier bass" />`.
 
 ### When you draw in the slot
 
 1. Call the widget's `guide` for its ports and controls.
 2. `draw` **one to four** controls that answer the user's words. Name the drawing by the result (`Dirty bass`).
 3. Call `look`. `validated` means the host accepted the drawing. `shown` means the window painted it; it stays false while the window is hidden, so do not wait for it. Fix anything in `errors`.
-4. For a small change, use `edit` with only the changed statements. Use `open` to go back to an earlier drawing.
+4. For a small change, use `edit` with only the changed statements and the `rev` that `look` gave. If it is refused, the drawing changed: `look` again. Use `open` to go back to an earlier drawing.
 
 | The user wants | Draw |
 |---|---|
@@ -82,7 +87,7 @@ Good fits: a music studio, a photo grader, a physics or finance simulator. Bad f
 | To hear or see the difference | `Compare`: hold it to see the state before this drawing |
 | One exact value | `Knob` or `Fader`, with a narrow, useful range |
 | Two linked values | `Pad`, with its edges named |
-| On/off, or one of a few options | `Switch` or `Choice` |
+| On/off, or one of a few options | `OnOff` or `Choice` |
 | A step pattern | `Roll` |
 | A target to reach | `Goal`, only when the widget has readings |
 
