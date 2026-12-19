@@ -66,12 +66,12 @@ Good fits: a music studio, a photo grader, a physics or finance simulator. Bad f
 - **One slot per widget:** Put it directly below or beside the engine, so the user sees the control and its effect together. Never add a second slot; use `Compare`, or draw both options in the one slot.
 - **Declare ports first:** A port is a named value the engine reads (`bassDrive`), with a plain label, a range, a unit, a start value, and a hint. Expose every parameter worth changing, because an agent can only draw controls for ports that exist.
 - **Design the empty slot:** Show one line with an example request, such as `"Ask for a dirtier bass"`. Never leave a blank box.
-- **The engine must work with an empty or broken slot.** Create the engine once. Never recreate it when `data` changes.
+- **The engine must work with an empty or broken slot.** Create the engine once. Never recreate it when the data changes.
 
 **Setup** (names from the draft plan, not final until Rohan approves it):
 
-- Host, `src/index.ts`: `actions: ctx.slot.actions(PORTS, ABOUT)`. The runtime provides it, so import nothing.
-- Page: `import { SlotFrame, PortsContext, useSlotPorts } from '@berberine/shell/slot'`. Wrap the page in `PortsContext`, then add `<SlotFrame data={data} id="main" hint="Ask for a dirtier bass" />`.
+- Host, `src/index.ts`: `initialState: ctx.slot.start(PORTS)` and `actions: ctx.slot.actions(PORTS, ABOUT)`. The runtime provides it, so import nothing.
+- Page: `import { SlotFrame, PortsContext, useSlotPorts } from '@berberine/shell/slot'`. Call `const ports = useSlotPorts(s)`, wrap the page in `<PortsContext.Provider value={ports}>`, then add `<SlotFrame data={s} id="main" hint="Ask for a dirtier bass" />`.
 
 ### When you draw in the slot
 
