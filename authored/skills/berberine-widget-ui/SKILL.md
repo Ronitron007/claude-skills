@@ -45,6 +45,55 @@ Use this skill before writing or modifying any widget page UI. Great widget UI a
 - **Accessibility basics:** Tie every `<label htmlFor>` to its input `id`.
 - **Responsive small windows (`<768px`):** Show list **or** detail view with a `← Back` button and fixed bottom action bar—never stack a 10-item list above the active detail pane.
 
+## Composable `<Slot>`: Controls the Agent Draws at Runtime
+
+A `<Slot>` is one region of a widget page where an agent draws and swaps OpenUI controls while the widget runs, with no rebuild. **The engine stays. The controls change.**
+
+**Availability:** The official `<Slot>` is specced (`composable_slot`, Spec Board #35) but not shipped. Use it only when the guide of the running app (`widget_guide`) names it, and take the import and setup from there. Until then, do not copy a `slot/` folder into a new widget.
+
+### Use one only when at least 3 of these 4 hold
+
+1. A fixed, rich engine must keep running: audio, WebGL, a simulation, or an interactive canvas.
+2. There are too many parameters or questions to show at once.
+3. The controls depend on what the user just asked in plain words ("make the bass dirtier").
+4. Dragging and seeing the result at once beats another chat turn.
+
+Good fits: a music studio, a photo grader, a physics or finance simulator. Bad fits: notes, boards, to-do lists, settings, timers, status cards, fixed dashboards. For those, build a normal page.
+
+### When you build the widget
+
+- **Split fixed from drawn:** The engine, the main view, navigation, and the primary action are fixed page code. Only request-dependent controls go in the slot. If the hand learns where it is, keep it fixed.
+- **One slot per widget:** Put it directly below or beside the engine, so the user sees the control and its effect together. Never add a second slot; use `Compare`, or draw both options in the one slot.
+- **Declare ports first:** A port is a named value the engine reads (`bassDrive`), with a plain label, a range, a unit, a start value, and a hint. Expose every parameter worth changing, because an agent can only draw controls for ports that exist.
+- **Design the empty slot:** Show one line with an example request, such as `"Ask for a dirtier bass"`. Never leave a blank box.
+- **The engine must work with an empty or broken slot.**
+
+### When you draw in the slot
+
+1. Call the widget's `guide` for its ports and controls.
+2. `draw` **one to four** controls that answer the user's words. Name the drawing by the result (`Dirty bass`).
+3. Call `look`. `validated` means the host accepted the drawing. `shown` means the window painted it; it stays false while the window is hidden, so do not wait for it. Fix anything in `errors`.
+4. For a small change, use `edit` with only the changed statements. Use `open` to go back to an earlier drawing.
+
+| The user wants | Draw |
+|---|---|
+| One quality in plain words ("dirtier", "warmer") | `Macro`: one knob that moves several ports |
+| Ideas to try | Two to four `Look` buttons, side by side |
+| To hear or see the difference | `Compare`: hold it to see the state before this drawing |
+| One exact value | `Knob` or `Fader`, with a narrow, useful range |
+| Two linked values | `Pad`, with its edges named |
+| On/off, or one of a few options | `Switch` or `Choice` |
+| A step pattern | `Roll` |
+| A target to reach | `Goal`, only when the widget has readings |
+
+- **Label by effect, not by port:** `Dirt`, not `bassDrive`.
+- **Add `Compare`** to any drawing that changes how something looks or sounds.
+- **Never redraw the whole engine's controls.** A wall of knobs is the problem the slot solves.
+
+### Extra states to check
+
+Empty slot; a drawing with four controls at `320px`; a broken control (its error shows inside the slot and the engine keeps running); a swap of drawings while the engine runs (no restart, no jump).
+
 ## Required States to Build & Inspect
 
 Always verify every built page against:
